@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chandani Gawade | Photography Portfolio & Memories</title>
+  <meta name="description" content="Editorial photography portfolio and memories of Chandani Gawade — System Engineer at TCS." />
+  <meta name="theme-color" content="#F8F3EE" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="loader" class="loader">
+    <div class="loader-mark">
+      <span class="loader-word">Chandani</span>
+      <span class="loader-line"></span>
+    </div>
+  </div>
+
+  <!-- Subtle floating particles -->
+  <div class="ambient-particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav" aria-label="Primary">
+      <a href="#hero" class="nav-brand">Chandani</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#albums" class="nav-link" data-section="albums">Albums</a></li>
+        <li><a href="#timeline" class="nav-link" data-section="timeline">Timeline</a></li>
+        <li><a href="#professional" class="nav-link" data-section="professional">Professional</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">INTRODUCING</p>
+          <h1 class="hero-title">
+            <span class="line reveal">Hello, I'm</span>
+            <span class="line reveal accent">Chandani.</span>
+          </h1>
+          <p class="hero-sub reveal">Collecting moments, creating memories.</p>
+          <div class="hero-actions reveal">
+            <a href="#about" class="cta-link">Explore My World <span>→</span></a>
+            <a href="#albums" class="cta-link ghost">Discover My Memories <span>→</span></a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-frame reveal">
+            <img id="heroProfileImg" src="assets/images/profile/p1.png" alt="Chandani Gawade portrait" loading="eager" />
+          </figure>
+          <div class="hero-float float-a">
+            <img src="assets/images/portraits/p4.png" alt="" aria-hidden="true" loading="lazy" onerror="this.parentElement.style.display='none'">
+          </div>
+          <div class="hero-float float-b">
+            <img src="assets/images/travel/image.png" alt="" aria-hidden="true" loading="lazy" onerror="this.parentElement.style.display='none'">
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="hero-scroll" aria-label="Scroll down"><span></span>Scroll</a>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about section">
+      <div class="container about-grid">
+        <figure class="about-visual reveal">
+          <img id="aboutImg" src="assets/images/profile/image.png" alt="Chandani Gawade" loading="lazy" />
+        </figure>
+        <div class="about-copy">
+          <p class="eyebrow reveal">GET TO KNOW ME</p>
+          <h2 class="section-heading reveal">A Little <em>About Me.</em></h2>
+          <p class="about-name reveal" id="aboutName">Chandani Gawade</p>
+          <p class="about-role reveal" id="aboutRole">System Engineer | Tata Consultancy Services</p>
+          <p class="about-text reveal" id="aboutText"></p>
+          <div class="about-tags reveal" id="interestsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALBUMS -->
+    <section id="albums" class="albums section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">THE COLLECTION</p>
+          <h2 class="section-heading reveal">Every Picture <em>Has a Story.</em></h2>
+          <p class="section-sub reveal">A collection of little moments that make life beautiful.</p>
+        </div>
+
+        <div class="filters-wrap reveal">
+          <div class="filters" id="albumFilters"></div>
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Search photographs..." aria-label="Search photographs" />
+          </div>
+        </div>
+
+        <div class="albums-grid" id="albumsGrid"></div>
+
+        <div class="album-view" id="galleryView" hidden>
+          <div class="album-view-head">
+            <button class="btn-back" id="backToAlbums">← All Albums</button>
+            <div class="album-view-titles">
+              <h3 id="galleryTitle"></h3>
+              <span id="galleryCount" class="album-count-label"></span>
+            </div>
+          </div>
+          <div class="masonry" id="galleryGrid"></div>
+          <div class="empty-state" id="galleryEmpty" hidden><p>No photographs found.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section id="featured" class="featured section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">CURATED</p>
+          <h2 class="section-heading reveal">Moments Worth <em>Remembering.</em></h2>
+        </div>
+        <div class="featured-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline" class="timeline section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">THE JOURNEY</p>
+          <h2 class="section-heading reveal">A Journey Through <em>Little Moments.</em></h2>
+        </div>
+        <div class="timeline-wrap" id="timelineContainer"></div>
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL -->
+    <section id="professional" class="professional section">
+      <div class="container professional-grid">
+        <div class="professional-copy reveal">
+          <p class="eyebrow light">PROFESSIONAL</p>
+          <h2 class="section-heading light">Beyond <em>The Moments.</em></h2>
+          <div class="prof-identity">
+            <h3 id="profName">Chandani Gawade</h3>
+            <p class="prof-role" id="profRole">System Engineer</p>
+            <p class="prof-company" id="profCompany">Tata Consultancy Services (TCS)</p>
+          </div>
+        </div>
+        <figure class="professional-visual reveal">
+          <img src="assets/images/professional/p1.png" alt="Professional" loading="lazy" onerror="this.style.display='none'">
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (includes subtle social links only, no Connect panel) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-line">Made with love, memories &amp; little moments.</p>
+      <div class="footer-socials">
+        <a id="instagramLink" href="https://www.instagram.com/_chandaniiii_/" target="_blank" rel="noopener">Instagram</a>
+        <span>·</span>
+        <a id="githubLink" href="https://github.com/chandanigawade" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="footer-copy">© 2026 Chandani Gawade</p>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+  <button id="randomMemory" class="random-btn" title="Random memory" aria-label="Random memory">✦</button>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+    <button class="lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <h4 id="lightboxTitle"></h4>
+        <p id="lightboxCaption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA (file:// safe wrappers) -->
+  <script src="data/profile.js"></script>
+  <script src="data/albums.js"></script>
+  <script src="data/gallery.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="data/social.js"></script>
+
+  <!-- APP -->
+  <script src="js/data-loader.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
